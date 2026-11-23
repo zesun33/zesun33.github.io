@@ -44,8 +44,9 @@
       institution: GlobalFoundries, Malta, NY
       year: 09/2026 - Present
       description:
-        - Develop a Python fault-injection framework to evaluate how memory bit errors affect quantized neural networks using ResNet/CIFAR workloads, quantify component-level sensitivity, and study role-aware protection for reliable, energy-efficient AI accelerators
-        - Explore hardware-oriented hierarchical Edge AI architectures and alternatives including spiking neural networks, hyperdimensional computing, continual learning, compute-in-memory, and non-volatile memories to reduce data movement and support low-power sensor-proximal intelligence
+        - Designed a gain cell for neural network buffers in edge NPUs, targeting longer data retention and better power, performance, and area (PPA) trade-offs.
+        - Compare spiking neural networks (SNNs) with conventional artificial neural networks (ANNs) on event-based datasets and streaming inputs to assess when spiking models are effective for edge inference.
+        - Use reproducible Python fault injection experiments to assess how memory bit errors affect the accuracy of quantized ResNet models on CIFAR and guide targeted memory protection.
     - title: Machine Learning Engineer Intern
       institution: Micron Technology, Richardson, TX
       year: 05/2026 - 07/2026

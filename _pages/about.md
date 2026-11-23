@@ -78,7 +78,7 @@ My undergraduate degree in **Electrical and Electronic Engineering** from **Bang
 
 ### Industry Experience
 
-As an **NPU & AI Accelerator Research Intern at GlobalFoundries** (09/2026–present) in Malta, NY, I develop Python fault-injection methods to evaluate how memory bit errors affect quantized neural networks using ResNet/CIFAR workloads. I also explore hierarchical Edge AI architectures and hardware-friendly approaches including spiking neural networks, hyperdimensional computing, continual learning, compute-in-memory, and non-volatile memories, with a focus on reducing data movement and supporting low-power sensor-proximal intelligence.
+As an **NPU & AI Accelerator Research Intern at GlobalFoundries** (09/2026–present) in Malta, NY, I designed a gain cell for neural network buffers in edge NPUs. I also compare spiking and conventional neural networks on event-based workloads and use fault injection to study memory reliability in quantized models.
 
 As a **Machine Learning Engineer Intern at Micron Technology** (05/2026–07/2026) in the Pathfinding and Strategy Group (Richardson, TX), I analyzed **NVM-based Compute-in-Memory (CIM)** architectures for LLM inference acceleration. I modeled technology-agnostic NVM device characteristics, characterized LLM serving under Prefill–Decode and Attention–FFN disaggregation (TPOT/TTFT), and investigated quantization error and CIM analog error mitigation for memory-centric ML inference.
 
