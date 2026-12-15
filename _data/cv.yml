@@ -19,7 +19,7 @@
   contents:
     - title: Ph.D. in Electrical Engineering
       institution: Pennsylvania State University, University Park, PA, USA
-      year: 08/2022 - 05/2027 (Expected)
+      year: 08/2022 - 07/2027 (Expected)
       description:
         - CGPA: 4.00/4.00
         - '<a href="https://sites.psu.edu/sengupta/" target="_blank" rel="noopener">NeuroAI Lab</a>'
@@ -136,7 +136,7 @@
         - Verilog, Shell scripting
     - title: Modern Coding & AI Tools
       items:
-        - Advanced use of generative AI tools (Cursor, Copilot, VSCode, Cline) for research, teaching, and code development
+        - Generative and agentic AI tools (Claude Code, Cursor, GitHub Copilot, Cline) and VS Code for research, teaching, and software development
         - Skilled in prompt engineering and integrating AI assistants into academic workflows
     - title: EDA/Simulation Tools
       items:

@@ -121,7 +121,7 @@ As a **Graduate Technical Intern at Intel Corporation** (05/2025–07/2025), I w
 
 **AI & Advanced Computing:**
 
-- Advanced proficiency in **generative AI tools** (Cursor, GitHub Copilot, Cline) for research and code development
+- **Generative and agentic AI tools** (Claude Code, Cursor, GitHub Copilot, Cline) for research and software development
 - **Prompt engineering**, **AI-assisted development**, **edge AI optimization**
 
 ### Research Impact & Publications
