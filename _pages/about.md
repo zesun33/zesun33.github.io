@@ -60,13 +60,13 @@ My research centers on **brain-inspired computing architectures** and **memory-c
 - Researching **spintronics** and **non-volatile memory (NVM)** technologies
 - Advancing **device-circuit co-design** methodologies
 
-### Build with my open-source projects
+### Selected engineering projects
 
-My engineering projects connect reproducible hardware development with measured ML performance. Start with a passing hardware simulation, a checked GPU comparison, or a small neuromorphic reference-model trace.
+I build hardware verification tools and measure how design choices affect performance. These projects cover ASIC implementation, spike routing in neuromorphic processors and GPU matrix multiplication.
 
 {% include portfolio_featured.liquid %}
 
-[Explore project stories]({{ '/projects/' | relative_url }}#open-source-tools) · [Follow step-by-step tutorials]({{ '/projects/hw-ml-tutorials/' | relative_url }}) · [Browse all repositories]({{ '/repositories/' | relative_url }})
+[Engineering case studies]({{ '/projects/' | relative_url }}#open-source-tools) · [Verification experiments]({{ '/projects/hw-ml-tutorials/' | relative_url }}) · [All repositories]({{ '/repositories/' | relative_url }})
 
 ### Academic Background
 

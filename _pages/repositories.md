@@ -2,7 +2,7 @@
 layout: page
 permalink: /repositories/
 title: Repositories
-description: A complete directory of my hardware tools, GPU studies, tutorials, and architecture plans, with first tasks and current scope.
+description: Hardware tools, simulation results, performance benchmarks and architecture proposals.
 nav: true
 nav_order: 4
 ---
@@ -35,11 +35,11 @@ nav_order: 4
 {% endif %}
 {% endif %}
 
-## Choose a practical starting point
+## Engineering portfolio
 
-[Follow the tutorials]({{ '/projects/hw-ml-tutorials/' | relative_url }}), browse [featured project stories]({{ '/projects/' | relative_url }}#open-source-tools), or open the [portfolio getting-started guide]({{ site.data.portfolio.getting_started_url }}).
+[Selected case studies]({{ '/projects/' | relative_url }}#open-source-tools) cover the design decisions behind the results. The [verification record](https://github.com/zesun33/personal-projects/blob/main/IMPLEMENTATION.md) includes test conditions and commands.
 
-Each code project keeps its own repository. Labels distinguish usable tools, measured experiments, learning exercises, architecture drafts, and roadmap-only projects. The Rust entry contains public curriculum metadata; its basics remain private.
+[Hardware tools](#hw-agent) · [ML systems](#ml-systems) · [Silicon designs](#silicon) · [Verification experiments](#tutorials) · [Rust proposals](#rust)
 
 {% include portfolio_directory.liquid %}
 

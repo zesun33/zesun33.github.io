@@ -2,7 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: Research projects and practical engineering tools, with examples, implementation status, and paths to get started.
+description: Research, hardware verification, processor design and GPU performance studies.
 nav: true
 nav_order: 3
 display_categories: [Research, Open-source tools]
@@ -13,7 +13,7 @@ _styles: |
 
 <!-- pages/projects.md -->
 
-Explore the research stories below, or try a small engineering result with the [step-by-step tutorials]({{ '/projects/hw-ml-tutorials/' | relative_url }}). The [complete repository directory]({{ '/repositories/' | relative_url }}) includes the tools, exercises, and future architecture plans beyond these selected projects.
+My [open-source projects](#open-source-tools) include hardware designs, verification tools and performance benchmarks. The [repository directory]({{ '/repositories/' | relative_url }}) links to the code, measurements and design specifications.
 
 <div class="projects">
 {% if site.enable_project_categories and page.display_categories %}

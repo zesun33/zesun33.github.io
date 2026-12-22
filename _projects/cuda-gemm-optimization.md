@@ -1,33 +1,29 @@
 ---
 layout: page
-title: "CUDA GEMM: measure before optimizing"
-description: "Compare naive, shared-memory tiled, and cuBLAS FP32 multiplication with explicit correctness checks."
-importance: 2
+title: "CUDA matrix multiplication"
+description: "A 4×4 register tile reached 8.10 TFLOP/s at 1024³ on an RTX A5000. Smaller matrices reversed the advantage."
+importance: 3
 category: Open-source tools
 portfolio_id: cuda-gemm-optimization
 published: true
 ---
 
-## The problem
+I compared five FP32 implementations using the same inputs and correctness checks. In the register-tiled kernel, each thread reuses four values from each operand to perform 16 multiply-adds per inner iteration.
 
-GPU matrix multiplication combines arithmetic, memory reuse, launch overhead, and numerical choices. A faster-looking result is useful only when it computes the intended answer under comparable conditions.
+## Where register tiling pays off
 
-## What I built
+At 1024³, register tiling delivered **4.77×** the naive kernel's throughput. At 128³ the same mapping launched just four blocks. Throughput dropped below the naive baseline.
 
-I implemented naive, tiled-16, tiled-32, and cuBLAS FP32 comparisons on identical seeded inputs. A double-precision CPU reference checks the library result; every implementation is checked before recording timings.
+<img class="img-fluid" src="{{ '/assets/img/portfolio/gemm-register-tiling.png' | relative_url }}" alt="RTX A5000 FP32 GEMM throughput for five kernels at four square sizes and one rectangular size">
+
+| Kernel             | 128³, GFLOP/s | 1024³, TFLOP/s |
+| ------------------ | ------------: | -------------: |
+| Naive              |           512 |           1.70 |
+| Shared tile 16     |           514 |           2.20 |
+| Shared tile 32     |           372 |           2.05 |
+| Register tile 4×4  |           315 |           8.10 |
+| Strict FP32 cuBLAS |           410 |          14.07 |
+
+The [raw samples and correctness checks](https://github.com/zesun33/cuda-gemm-optimization/blob/main/results/2026-12-22-rtx-a5000/results.json) cover five warmups and twenty timed samples per case. CUDA events measure kernel time with TF32 disabled. Allocation and host transfers are excluded. The timing data alone cannot establish achieved occupancy or cache traffic.
 
 {% include portfolio_project.liquid %}
-
-## A first useful result
-
-Try a non-tile-aligned `17 × 31 × 23` case, then square `128` and `256` cases. The tutorial offers both a fresh CUDA run and a route that regenerates recorded RTX A5000 plots without a GPU.
-
-## Evidence and limits
-
-[The recorded comparison](https://github.com/zesun33/cuda-gemm-optimization/blob/main/BENCHMARKS.md) specifies tolerances, warmup, samples, tool versions, and provenance. Timings exclude allocation and host transfers; cuBLAS uses FP32 pedantic math with TF32 disabled. Results depend on shape and hardware and are not an end-to-end speedup promise.
-
-## A recorded comparison
-
-<img class="img-fluid" src="{{ '/assets/img/portfolio/gemm-comparison.png' | relative_url }}" alt="FP32 GEMM throughput for four implementations at 128 and 256 square shapes">
-
-Measured on an RTX A5000 on 2026-10-06, with TF32 disabled. Values use median CUDA-event kernel latency, excluding allocation and transfers. All implementations passed the recorded correctness checks. [Raw data and measurement metadata](https://github.com/zesun33/hw-ml-tutorials/tree/main/results/2026-10-06-rtx-a5000) accompany this chart; these small shapes illustrate why tiling does not guarantee a speedup.

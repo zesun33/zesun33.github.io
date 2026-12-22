@@ -4,9 +4,9 @@
     <div class="col mb-3">
       <div class="card h-100 hoverable">
         <div class="card-body">
-          <h3 class="h5"><a href="{{ '/projects/' | append: name | append: '/' | relative_url }}">{{ name | escape }}</a></h3>
-          <p>{{ entry.description | escape }}.</p>
-          <p class="small mb-0">{{ entry.status_label | escape }}</p>
+          <h3 class="h5"><a href="{{ '/projects/' | append: name | append: '/' | relative_url }}">{{ entry.title | default: name | escape }}</a></h3>
+          <p>{{ entry.guide.scope | escape }}</p>
+          <p class="small mb-0"><a href="{{ entry.start_url }}">{{ entry.guide.start_label | escape }}</a></p>
         </div>
       </div>
     </div>

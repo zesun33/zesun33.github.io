@@ -1,27 +1,28 @@
 ---
 layout: page
-title: "LIF spiking core: from neuron to mesh"
-description: "Study event-driven neuron tiles and routing with reference models, simulation tests, and coverage notes."
-importance: 3
+title: "Spiking processor and event routing"
+description: "A four-slot queue reduced burst completion from 314 to 195 clocks. The same change increased mean event latency."
+importance: 2
 category: Open-source tools
 portfolio_id: lif-spiking-core
 published: true
 ---
 
-## The problem
+When several neurons fire together, the router can stall while the neuron pipeline continues to produce spikes. The original node lost or repeated events under this pressure. I added reserved slots for firing masks, held routing grants stable through stalls and synchronized timesteps across a 2×2 mesh.
 
-A neuromorphic hardware design combines fixed-point neuron dynamics, synaptic configuration, pipeline timing, and spike routing. Checking only a neuron equation leaves interface and scheduling behavior untested.
+## Throughput and latency
 
-## What I built
+With identical 128-event bursts, the four-slot design increased delivery throughput by **61%**. A neuron could fire earlier and wait longer in the queue, so the faster burst also had higher mean latency after firing.
 
-I built neuron and tile RTL, a five-port AER router, and an integrated 2×2 mesh, with Python reference models and simulation testbenches. The repository preserves open-tool implementation artifacts and their evidence limits.
+| Node configuration | Burst completion | Mean latency after firing |
+| ------------------ | ---------------: | ------------------------: |
+| One mask           |       314 clocks |               8.41 clocks |
+| Four masks         |       195 clocks |              33.63 clocks |
+
+The extra slots cost 33 flip-flops. The paced workload saw no throughput gain. These are simulation and pre-placement results.
 
 {% include portfolio_project.liquid %}
 
-## A first useful result
+## Checking event delivery
 
-The tutorial programs one synapse and traces input pipelining, threshold crossing, subtractive reset, and refractory suppression in Python. It then points to the RTL comparison testbench. The model trace is an accessible first step without a simulator.
-
-## Evidence and limits
-
-[Verification notes](https://github.com/zesun33/lif-spiking-core/blob/main/VERIFICATION.md) distinguish recorded passes from partial functional coverage. A model trace establishes software behavior; hardware changes need fresh RTL tests. Open-tool artifacts do not establish fabricated silicon, complete timing signoff, or calibrated physical-device behavior.
+A packet ledger detected duplicate or missing events in 52 cases on the previous design. The updated design passed all 544 event-timing cases and 29 cocotb simulations. A directed mesh test drained 32 spikes in 37 clocks. The [regression scope](https://github.com/zesun33/lif-spiking-core/blob/main/VERIFICATION.md) describes traffic assumptions, reset behavior and the remaining physical checks.

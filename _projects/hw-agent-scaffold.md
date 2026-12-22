@@ -1,27 +1,19 @@
 ---
 layout: page
-title: "Hardware starter: your first passing simulation"
-description: "Generate a counter, testbench, and MCP configuration, then run a self-checking simulation."
-importance: 1
+title: "Reproducible RTL workspaces"
+description: "A CLI generates a counter, self-checking testbench and pinned MCP configuration for three or nine servers."
+importance: 6
 category: Open-source tools
 portfolio_id: hw-agent-scaffold
 published: true
 ---
 
-## The problem
+I built a project generator that keeps RTL, testbench, Makefile, server versions and EDA images together. The small profile includes RTL review, Verilog simulation and Yosys synthesis. The complete profile adds six servers for verification, physical design, FPGA and circuit work.
 
-Starting a hardware project needs consistent source files, a testbench entry point, runtime setup, and client configuration. Missing one makes even a small experiment difficult to reproduce.
+## Testing the package an engineer receives
 
-## What I built
-
-I built an npx scaffolder that creates a counter design, self-checking testbench, Makefile, and configuration for nine hardware MCP servers. It connects the tools through a concrete first project.
+The [package test](https://github.com/zesun33/hw-agent-scaffold/blob/main/scripts/package-smoke.mjs) extracts an npm archive and creates both profiles in empty directories. The live check runs the counter simulation, changes the increment from one to two, and requires the testbench to fail on the first tick. Both packaged profiles passed this check.
 
 {% include portfolio_project.liquid %}
 
-## A first useful result
-
-Generate a project with `npx -y @zesun33/create-hw-agent`, then run `make sim` with Podman. The testbench checks the first increment and modulo-16 wrap. The tutorial deliberately introduces an increment bug so you can see the failure gate work.
-
-## Evidence and limits
-
-The starter has automated scaffold tests, and the tutorial records actual simulation execution. A passing counter test establishes the exercised functional behavior. Next, add an event-enable input or connect an MCP client; board programming and physical design are separate steps.
+The generator refuses nonempty targets. The two profiles and image pins described here are in the source checkout. Published npm releases can differ.
